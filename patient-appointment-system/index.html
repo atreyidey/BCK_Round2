@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Healthcare - Patient Query & Appointment System</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="relative">
+    
+    <!-- 2. Navigation Bar (Floating Glass Style) -->
+    <nav id="navbar" class="fixed w-full z-50 top-0 transition-all duration-300 bg-white/40 backdrop-blur-md border-b border-white/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <svg class="h-8 w-8 text-hc-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                    </svg>
+                    <span class="font-bold text-xl text-hc-blue tracking-tight">NovaHealth</span>
+                </div>
+                <div class="hidden md:ml-6 md:flex md:space-x-8">
+                    <a href="#" class="inline-flex items-center px-1 pt-1 text-sm font-medium text-slate-800 hover:text-hc-blue transition-colors">Home</a>
+                    <a href="#doctors" class="inline-flex items-center px-1 pt-1 text-sm font-medium text-slate-500 hover:text-hc-blue transition-colors">Doctors</a>
+                    <a href="#appointments" class="inline-flex items-center px-1 pt-1 text-sm font-medium text-slate-500 hover:text-hc-blue transition-colors">Appointments</a>
+                    <a href="#queries" class="inline-flex items-center px-1 pt-1 text-sm font-medium text-slate-500 hover:text-hc-blue transition-colors">Patient Queries</a>
+                    <a href="#contact" class="inline-flex items-center px-1 pt-1 text-sm font-medium text-slate-500 hover:text-hc-blue transition-colors">Contact</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-4">
+                    <button class="px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-hc-blue hover:bg-blue-700 shadow-lg hover:shadow-xl transition-all duration-300">
+                        Patient Portal
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Video / Gradient Fallback -->
+        <div class="absolute inset-0 w-full h-full z-0 bg-hc-blue/90">
+            <!-- Note: Replace src with actual local/CDN video link when deploying -->
+            <video class="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-overlay" autoplay loop muted playsinline>
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-doctor-examining-a-patients-x-ray-in-a-hospital-4161-large.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <!-- Glass Overlay Card -->
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto mt-20">
+            <div class="glass-dark rounded-3xl p-10 md:p-16 border border-white/20">
+                <span class="inline-block py-1 px-3 rounded-full bg-hc-accent/20 text-cyan-200 text-xs font-semibold tracking-wider uppercase mb-6 border border-cyan-400/30">
+                    Next-Gen Healthcare
+                </span>
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight text-shadow-sm tracking-tight">
+                    Patient Query and Smart<br><span class="text-cyan-300">Appointment System</span>
+                </h1>
+                <p class="text-lg md:text-xl text-blue-100 mb-10 max-w-2xl mx-auto font-light">
+                    Submit health queries and request doctor appointments through an intelligent, AI-powered healthcare interface.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#appointments" class="px-8 py-4 rounded-full text-base font-semibold text-hc-blue bg-white hover:bg-slate-50 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                        Book Appointment
+                    </a>
+                    <a href="#queries" class="px-8 py-4 rounded-full text-base font-semibold text-white bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 transition-all duration-300">
+                        Submit Query
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Subtle Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-10 animate-bounce">
+            <svg class="w-6 h-6 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </div>
+    </section>
+
+    <!-- 5. Dashboard Cards Section -->
+    <section class="py-20 px-6 max-w-7xl mx-auto relative z-20 -mt-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <div class="glass-card rounded-2xl p-6 group cursor-pointer relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-blue-100 rounded-full mix-blend-multiply filter blur-2xl opacity-50 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="w-12 h-12 bg-blue-100 text-hc-blue rounded-xl flex items-center justify-center mb-6 border border-blue-200">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-800 mb-2 group-hover:text-hc-blue transition-colors">Submit Health Query</h3>
+                <p class="text-sm text-slate-500 font-light">Ask medical questions securely.</p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 group cursor-pointer relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-cyan-100 rounded-full mix-blend-multiply filter blur-2xl opacity-50 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="w-12 h-12 bg-cyan-100 text-cyan-700 rounded-xl flex items-center justify-center mb-6 border border-cyan-200">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-800 mb-2 group-hover:text-hc-blue transition-colors">Request Appointment</h3>
+                <p class="text-sm text-slate-500 font-light">Schedule with our AI balancer.</p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 group cursor-pointer relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-purple-100 rounded-full mix-blend-multiply filter blur-2xl opacity-50 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="w-12 h-12 bg-purple-100 text-purple-700 rounded-xl flex items-center justify-center mb-6 border border-purple-200">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-800 mb-2 group-hover:text-hc-blue transition-colors">Check Status</h3>
+                <p class="text-sm text-slate-500 font-light">View appointment updates.</p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 group cursor-pointer relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-green-100 rounded-full mix-blend-multiply filter blur-2xl opacity-50 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="w-12 h-12 bg-green-100 text-green-700 rounded-xl flex items-center justify-center mb-6 border border-green-200">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h3 class="text-lg font-semibold text-slate-800 mb-2 group-hover:text-hc-blue transition-colors">Doctor Availability</h3>
+                <p class="text-sm text-slate-500 font-light">Live schedules and tracking.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Main Content Grid -->
+    <main class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 lg:grid-cols-2 gap-12">
+        
+        <!-- 3. Patient Query Interface -->
+        <section id="queries" class="relative">
+            <div class="glass-card rounded-3xl p-8 shadow-xl relative overflow-hidden border border-white/60">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-hc-blue mb-2">Submit Health Query</h2>
+                    <p class="text-slate-500 text-sm">Our medical team typically responds within 2-4 hours.</p>
+                </div>
+                
+                <form id="query-form" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Full Name</label>
+                            <input name="fullName" type="text" class="glass-input w-full px-4 py-3 rounded-xl text-sm" placeholder="John Doe" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Email Address</label>
+                            <input name="email" type="email" class="glass-input w-full px-4 py-3 rounded-xl text-sm" placeholder="john@example.com" required>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Phone Number</label>
+                            <input name="phone" type="tel" class="glass-input w-full px-4 py-3 rounded-xl text-sm" placeholder="+1 (555) 000-0000" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Query Category</label>
+                            <select name="category" class="glass-input w-full px-4 py-3 rounded-xl text-sm appearance-none cursor-pointer" required>
+                                <option value="">Select...</option>
+                                <option value="general-health">General Health</option>
+                                <option value="medication">Medication Question</option>
+                                <option value="lab-results">Lab Results</option>
+                                <option value="post-surgery">Post-Surgery Care</option>
+                                <option value="chronic-care">Chronic Care</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Detailed Query Message</label>
+                        <textarea name="message" rows="4" class="glass-input w-full px-4 py-3 rounded-xl text-sm resize-none" placeholder="Please describe your symptoms or questions..." required></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Urgency Level</label>
+                            <select name="urgency" class="glass-input w-full px-4 py-3 rounded-xl text-sm appearance-none cursor-pointer" required>
+                                <option value="routine">Routine / Low</option>
+                                <option value="moderate">Moderate</option>
+                                <option value="urgent">High / Urgent</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Medical Report Upload</label>
+                            <div class="relative">
+                                <input type="file" id="file-upload" name="report" class="sr-only" accept=".pdf,.png,.jpg,.jpeg">
+                                <label for="file-upload" class="glass-input w-full px-4 py-3 rounded-xl text-sm flex items-center justify-center cursor-pointer border-dashed border-2 hover:bg-slate-50 transition-colors">
+                                    <svg class="w-5 h-5 mr-2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"></path></svg>
+                                    <span class="text-slate-500 font-medium">Attach Files...</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" class="w-full py-4 rounded-xl text-sm font-bold text-white bg-hc-blue hover:bg-blue-800 shadow-md hover:shadow-lg transition-all duration-300">
+                            Submit Secure Query
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 4. Appointment Booking Interface & 6/7. AI Features -->
+        <section id="appointments" class="relative">
+            <div class="glass-card rounded-3xl p-8 shadow-xl relative overflow-hidden border border-white/60">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-hc-blue mb-2">Book Appointment</h2>
+                    <p class="text-slate-500 text-sm">Intelligent scheduling optimized for your convenience.</p>
+                </div>
+
+                <form id="appointment-form" class="space-y-5">
+                    <div class="grid grid-cols-2 gap-5">
+                        <div class="col-span-2">
+                            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Patient Name</label>
+                            <input type="text" id="patient-name" name="patientName" class="glass-input w-full px-4 py-3 rounded-xl text-sm" placeholder="Jane Doe" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Age</label>
+                            <input type="number" id="patient-age" name="age" class="glass-input w-full px-4 py-3 rounded-xl text-sm" placeholder="32" min="0" max="120" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Gender</label>
+                            <select id="patient-gender" class="glass-input w-full px-4 py-3 rounded-xl text-sm appearance-none cursor-pointer">
+                                <option value="female">Female</option>
+                                <option value="male">Male</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Department Selection</label>
+                        <select id="department-select" class="glass-input w-full px-4 py-3 rounded-xl text-sm appearance-none cursor-pointer font-medium text-hc-blue">
+                            <option value="">Select a Department...</option>
+                            <option value="cardiology">Cardiology</option>
+                            <option value="neurology">Neurology</option>
+                            <option value="orthopedics">Orthopedics</option>
+                            <option value="general">General Practice</option>
+                        </select>
+                    </div>
+
+                    <!-- 6. AI Appointment Load Balancer Suggestion Panel (Hidden by default) -->
+                    <div id="ai-suggestion-panel" class="hidden bg-gradient-to-r from-blue-50 to-cyan-50 border border-blue-100 rounded-xl p-4 shadow-inner relative overflow-hidden">
+                        <div class="absolute -right-6 -top-6 w-24 h-24 bg-cyan-200 rounded-full mix-blend-multiply filter blur-xl opacity-40"></div>
+                        <div class="flex items-start gap-3">
+                            <div class="mt-1 bg-white p-1.5 rounded-lg shadow-sm">
+                                <svg class="w-5 h-5 text-hc-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                                    AI Recommendation
+                                    <span class="flex h-2 w-2 relative">
+                                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                                      <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+                                    </span>
+                                </h4>
+                                <ul class="mt-2 space-y-1 text-xs text-slate-600" id="ai-stats-list">
+                                    <!-- Populated by JS -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Doctor Selection</label>
+                        <select id="doctor-select" name="doctorId" class="glass-input w-full px-4 py-3 rounded-xl text-sm appearance-none cursor-pointer" disabled>
+                            <option value="">Select a department first...</option>
+                        </select>
+                        <p class="mt-2 text-[11px] text-slate-500">Tip: We’ll preselect the most efficient doctor based on availability, current load, and estimated wait time.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Preferred Date</label>
+                            <input type="date" id="appointment-date" class="glass-input w-full px-4 py-3 rounded-xl text-sm text-slate-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Time Slot</label>
+                            <select id="time-slot" class="glass-input w-full px-4 py-3 rounded-xl text-sm appearance-none cursor-pointer">
+                                <option value="09:00">09:00 AM</option>
+                                <option value="10:30">10:30 AM</option>
+                                <option value="13:00">01:00 PM</option>
+                                <option value="15:30">03:30 PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-2">Symptoms or Notes</label>
+                        <textarea id="symptoms-notes" name="notes" rows="2" class="glass-input w-full px-4 py-3 rounded-xl text-sm resize-none" placeholder="Briefly describe your reason for visit..." required></textarea>
+                    </div>
+
+                    <!-- 7. AI No-Show Predictor Label (Hidden by default) -->
+                    <div id="no-show-warning" class="hidden border border-orange-200 bg-orange-50 rounded-lg p-3 flex items-start gap-3">
+                        <svg class="w-5 h-5 text-orange-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        <div class="text-xs text-orange-800">
+                            <strong>Attendance Prediction: Risk of No-Show</strong><br>
+                            <span class="opacity-80 mt-1 block">Consider opting for an SMS reminder or a telehealth appointment.</span>
+                            <div class="mt-3 flex flex-wrap gap-2">
+                                <button type="button" data-action="remind" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-white/70 border border-orange-200 hover:bg-white transition-colors">Send Reminder</button>
+                                <button type="button" data-action="reschedule" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-white/70 border border-orange-200 hover:bg-white transition-colors">Reschedule</button>
+                                <button type="button" data-action="waitlist" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-white/70 border border-orange-200 hover:bg-white transition-colors">Offer Slot to Waitlist</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit" class="w-full py-4 rounded-xl text-sm font-bold text-white bg-hc-blue hover:bg-blue-800 shadow-md hover:shadow-lg transition-all duration-300">
+                            Request Appointment
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Appointment Dashboard (AI statuses + history) -->
+            <div class="mt-6 glass-card rounded-3xl p-6 border border-white/60">
+                <div class="flex items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800">Appointment Dashboard</h3>
+                        <p class="text-xs text-slate-500 mt-1">Recent requests, AI attendance predictions, and quick actions.</p>
+                    </div>
+                    <button id="clear-appointments" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-white/70 border border-white/60 hover:bg-white transition-colors">
+                        Clear
+                    </button>
+                </div>
+
+                <div id="appointments-empty" class="mt-6 text-sm text-slate-500">
+                    No appointments yet. Submit a request to see AI prediction status here.
+                </div>
+
+                <div id="appointments-list" class="mt-6 space-y-3 hidden">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Doctors Section -->
+    <section id="doctors" class="max-w-7xl mx-auto px-6 py-16">
+        <div class="flex items-end justify-between gap-6 mb-8">
+            <div>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">Doctors & Availability</h2>
+                <p class="text-slate-500 text-sm mt-2 max-w-2xl">Liquid-glass availability cards powered by the same data your AI scheduler uses.</p>
+            </div>
+            <a href="#appointments" class="hidden sm:inline-flex px-5 py-3 rounded-2xl text-sm font-semibold bg-white/70 border border-white/60 hover:bg-white transition-colors">
+                Book with AI
+            </a>
+        </div>
+        <div id="doctor-availability-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="max-w-7xl mx-auto px-6 pb-20">
+        <div class="glass-card rounded-3xl p-8 border border-white/60">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+                <div class="md:col-span-2">
+                    <h2 class="text-2xl font-bold text-hc-blue">Contact</h2>
+                    <p class="text-sm text-slate-500 mt-2">For clinical emergencies, contact your local emergency number. For non-urgent queries and scheduling, use this portal.</p>
+                    <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                        <div class="rounded-2xl bg-white/60 border border-white/60 p-4">
+                            <div class="text-xs font-semibold uppercase tracking-wide text-slate-600">Support Email</div>
+                            <div class="mt-1 font-semibold text-slate-800">support@novahealth.example</div>
+                        </div>
+                        <div class="rounded-2xl bg-white/60 border border-white/60 p-4">
+                            <div class="text-xs font-semibold uppercase tracking-wide text-slate-600">Phone</div>
+                            <div class="mt-1 font-semibold text-slate-800">+1 (555) 010-2026</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="rounded-3xl bg-gradient-to-br from-blue-50 to-cyan-50 border border-blue-100 p-6">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-600">Service Hours</div>
+                    <div class="mt-3 space-y-2 text-sm text-slate-700">
+                        <div class="flex justify-between"><span>Mon–Fri</span><span class="font-semibold">8:00–18:00</span></div>
+                        <div class="flex justify-between"><span>Saturday</span><span class="font-semibold">9:00–14:00</span></div>
+                        <div class="flex justify-between"><span>Sunday</span><span class="font-semibold">Closed</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-800 text-slate-400 py-12 text-center text-sm relative z-20 mt-10">
+        <p>&copy; 2026 NovaHealth. Modern SaaS Healthcare Interfaces.</p>
+    </footer>
+
+    <!-- Toast Notifications -->
+    <div id="toast-host" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] space-y-3 pointer-events-none w-[min(92vw,520px)]"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
